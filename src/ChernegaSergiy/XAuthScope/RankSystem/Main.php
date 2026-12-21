@@ -19,14 +19,64 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\XAuthScope\RankSystem;
 
-use pocketmine\plugin\PluginBase;
+use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Closure;
+use IvanCraft623\RankSystem\RankSystem;
+use IvanCraft623\RankSystem\session\Session;
 
-final class Main extends PluginBase {
+use function array_unique;
+use function array_values;
 
-    protected function onEnable(): void {
-        $this->saveDefaultConfig();
-        $scopeConfig = ScopeConfig::fromConfig($this->getConfig());
+final class Main extends ScopePlugin {
 
-        $this->getServer()->getPluginManager()->registerEvents(new ScopeListener($scopeConfig), $this);
+    protected function getDefaultScopes(): array {
+        return [
+            "ranks" => "ranks",
+            "rank" => "rank",
+            "permissions" => "permissions",
+        ];
+    }
+
+    protected function resolveScopes(FetchScopesEvent $event): void {
+        $session = RankSystem::getInstance()->getSessionManager()->get($event->getPlayer() ?? $event->getUsername());
+
+        if ($session->isInitialized()) {
+            $this->populate($event, $session);
+            return;
+        }
+
+        $event->defer(function (Closure $finish) use ($event, $session): void {
+            $session->onInitialize(function () use ($event, $session, $finish): void {
+                $this->populate($event, $session);
+                $finish();
+            });
+        });
+    }
+
+    private function populate(FetchScopesEvent $event, Session $session): void {
+        if ($this->scopes->isRequested($event, "ranks")) {
+            $ranks = [];
+            foreach ($session->getRanks() as $rank) {
+                $ranks[] = [
+                    "name" => $rank->getName(),
+                    "temporary" => $session->isTempRank($rank),
+                    "expires_at" => $session->getRankExpTime($rank),
+                ];
+            }
+
+            $this->scopes->set($event, "ranks", [
+                "highest_rank" => $session->getHighestRank()->getName(),
+                "ranks" => $ranks,
+            ]);
+        }
+
+        if ($this->scopes->isRequested($event, "rank")) {
+            $this->scopes->set($event, "rank", $session->getHighestRank()->getName());
+        }
+
+        if ($this->scopes->isRequested($event, "permissions")) {
+            $this->scopes->set($event, "permissions", array_values(array_unique($session->getPermissions())));
+        }
     }
 }
