@@ -1,0 +1,10 @@
+name: XAuthRankSystem
+version: 1.0.0
+api: 5.0.0
+main: ChernegaSergiy\XAuthScope\RankSystem\Main
+author: ChernegaSergiy
+website: https://github.com/xauth-ecosystem/xauth-scope-ranksystem
+description: XAuth Plugin Scope Provider bridge for RankSystem
+depend:
+  - XAuth
+  - RankSystem
