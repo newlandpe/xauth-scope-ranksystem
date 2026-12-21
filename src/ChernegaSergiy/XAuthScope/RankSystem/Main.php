@@ -27,7 +27,7 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\XAuthScope\RankSystem;
 
-use ChernegaSergiy\XAuth\Api\Scope\ScopePlugin;
+use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
 use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
 use Closure;
 use IvanCraft623\RankSystem\RankSystem;
