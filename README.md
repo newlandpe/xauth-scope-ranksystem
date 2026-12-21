@@ -1,5 +1,7 @@
 # XAuthRankSystem
 
+[![Build](https://github.com/xauth-ecosystem/xauth-scope-ranksystem/actions/workflows/build.yml/badge.svg)](https://github.com/xauth-ecosystem/xauth-scope-ranksystem/actions/workflows/build.yml)
+
 A PocketMine-MP 5 bridge plugin that exposes [RankSystem](https://github.com/IvanCraft623/RankSystem) player ranks and permissions to [xauthd](https://github.com/xauth-ecosystem/xauthd) OAuth2 `GET /user` responses through the [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) Plugin Scope Provider API (`FetchScopesEvent`).
 
 Supports both online players (served synchronously when the session is initialized) and offline players (loaded asynchronously via `Session::onInitialize()`).
