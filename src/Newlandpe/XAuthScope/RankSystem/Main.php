@@ -25,10 +25,10 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\XAuthScope\RankSystem;
+namespace Newlandpe\XAuthScope\RankSystem;
 
-use ChernegaSergiy\XAuth\Presentation\Scope\ScopePlugin;
-use ChernegaSergiy\XAuth\Domain\Event\FetchScopesEvent;
+use Newlandpe\XAuth\Presentation\Scope\ScopePlugin;
+use Newlandpe\XAuth\Domain\Event\FetchScopesEvent;
 use Closure;
 use IvanCraft623\RankSystem\RankSystem;
 use IvanCraft623\RankSystem\session\Session;

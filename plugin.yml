@@ -1,8 +1,8 @@
 name: XAuthRankSystem
 version: 1.0.0
-main: ChernegaSergiy\XAuthScope\RankSystem\Main
+main: Newlandpe\XAuthScope\RankSystem\Main
 api: 5.0.0
 author: ChernegaSergiy
 description: "XAuth Plugin Scope Provider bridge for RankSystem."
-website: https://github.com/xauth-ecosystem/xauth-scope-ranksystem
+website: https://github.com/newlandpe/xauth-scope-ranksystem
 depend: ["XAuth", "RankSystem"]
