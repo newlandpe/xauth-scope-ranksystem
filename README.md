@@ -40,6 +40,8 @@ scopes:
 
 ## Installation
 
+Install the RankSystem scope extension on your server by following these steps:
+
 1. Ensure `XAuth` and `RankSystem` are installed on your server.
 2. Place `XAuthRankSystem.phar` into your `plugins/` directory.
 3. Restart the server and adjust `plugin_data/XAuthRankSystem/config.yml` if needed.
